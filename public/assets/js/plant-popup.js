@@ -22,46 +22,48 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const cards = document.querySelectorAll('.plant-card');
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.plant-card');
 
-    cards.forEach((card) => {
-        card.addEventListener('click', () => {
-            const plantId = card.dataset.id;
+        if (!card) {
+            return;
+        }
 
-            if (!plantId) {
-                return;
-            }
+        const plantId = card.dataset.id;
 
-            fetch('/plant/' + plantId, {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                },
-            })
-                .then((response) => response.json())
-                .then((plant) => {
-                    document.querySelector('#popup-image').src = plant.image;
-                    document.querySelector('#popup-name').textContent = plant.name;
-                    document.querySelector('#popup-categories').textContent = plant.categories.join(', ');
-                    document.querySelector('#popup-description').textContent = plant.description;
-                    document.querySelector('#popup-light').textContent = plant.care_light;
-                    document.querySelector('#popup-water').textContent = plant.care_water;
-                    document.querySelector('#popup-humidity').textContent = plant.care_humidity;
-                    document.querySelector('#popup-fertilizer').textContent = plant.care_fertilizer;
+        if (!plantId) {
+            return;
+        }
 
-                    if (plant.pet_safe) {
-                        document.querySelector('#popup-pet').textContent = 'Безопасно для животных';
-                    } else {
-                        document.querySelector('#popup-pet').textContent = 'Не безопасно для животных';
-                    }
+        fetch('/plant/' + plantId, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+        })
+            .then((response) => response.json())
+            .then((plant) => {
+                document.querySelector('#popup-image').src = plant.image;
+                document.querySelector('#popup-name').textContent = plant.name;
+                document.querySelector('#popup-categories').textContent = plant.categories.join(', ');
+                document.querySelector('#popup-description').textContent = plant.description;
+                document.querySelector('#popup-light').textContent = plant.care_light;
+                document.querySelector('#popup-water').textContent = plant.care_water;
+                document.querySelector('#popup-humidity').textContent = plant.care_humidity;
+                document.querySelector('#popup-fertilizer').textContent = plant.care_fertilizer;
 
-                    if (plant.child_safe) {
-                        document.querySelector('#popup-child').textContent = 'Безопасно для детей';
-                    } else {
-                        document.querySelector('#popup-child').textContent = 'Не безопасно для детей';
-                    }
+                if (plant.pet_safe) {
+                    document.querySelector('#popup-pet').textContent = 'Безопасно для животных';
+                } else {
+                    document.querySelector('#popup-pet').textContent = 'Не безопасно для животных';
+                }
 
-                    popup.classList.add('active');
-                });
-        });
+                if (plant.child_safe) {
+                    document.querySelector('#popup-child').textContent = 'Безопасно для детей';
+                } else {
+                    document.querySelector('#popup-child').textContent = 'Не безопасно для детей';
+                }
+
+                popup.classList.add('active');
+            });
     });
 });
