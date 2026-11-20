@@ -3,13 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plant;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $plants = Plant::orderBy('plant_id')->paginate(9);
+        $categories = \App\Models\Category::all();
+
+        $query = Plant::query();
+
+        if ($request->filled('category_id')) {
+            $categoryIds = (array) $request->input('category_id');
+
+            $query->whereHas('categories', function ($q) use ($categoryIds) {
+                $q->whereIn('categories.category_id', $categoryIds);
+            });
+        }
+
+        $plants = $query->orderBy('plant_id')->paginate(9)->withQueryString();
 
         if ($request->expectsJson()) {
             return response()->json([
@@ -20,6 +33,7 @@ class HomeController extends Controller
 
         return view('home', [
             'plants' => $plants,
+            'categories' => $categories,
         ]);
     }
 
