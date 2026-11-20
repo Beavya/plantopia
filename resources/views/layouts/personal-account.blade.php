@@ -11,6 +11,8 @@
     <script src="{{ asset('assets/js/forms.js') }}" defer></script>
 </head>
 <body>
+    @php($user = $user ?? auth()->user())
+
     <div class="wrapper">
         <main class="profile-main">
             <aside class="sidebar">

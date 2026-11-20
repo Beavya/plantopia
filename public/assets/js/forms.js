@@ -6,6 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        if (form.method.toLowerCase() === 'get') {
+            return;
+        }
+
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
 

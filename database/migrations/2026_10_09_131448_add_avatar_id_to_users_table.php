@@ -12,7 +12,7 @@ return new class extends Migration
             $table->foreignId('avatar_id')
                 ->default(1)
                 ->constrained('avatars', 'avatar_id')
-                ->onDelete('cascade');
+                ->restrictOnDelete();
         });
     }
 

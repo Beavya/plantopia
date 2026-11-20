@@ -23,7 +23,6 @@ class User extends Authenticatable
     public function plants()
     {
         return $this->belongsToMany(Plant::class, 'user_plants', 'user_id', 'plant_id')
-            ->withPivot('note')
             ->withTimestamps();
     }
 }

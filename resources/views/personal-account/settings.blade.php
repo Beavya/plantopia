@@ -74,7 +74,7 @@
                              alt="avatar"
                              class="avatar-option"
                              data-file="{{ $avatar->file }}"
-                             data-id="{{ $avatar->id }}">
+                             data-id="{{ $avatar->avatar_id }}">
                     @endforeach
                 </div>
                 <input type="hidden" name="avatar_id" id="avatar-id" value="{{ $user->avatar_id }}">

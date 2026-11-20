@@ -7,6 +7,8 @@ use App\Http\Controllers\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/plant/{plant_id}', [HomeController::class, 'showPlant'])->name('plant.show');
+
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->middleware('guest')
     ->name('register');
@@ -19,7 +21,9 @@ Route::get('/login', [AuthController::class, 'showLogin'])
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest');
 
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])
     ->middleware('guest')
@@ -39,3 +43,5 @@ Route::post('/settings/avatar', [PersonalAccountController::class, 'updateAvatar
 Route::post('/settings/profile', [PersonalAccountController::class, 'updateProfile'])
     ->middleware('auth')
     ->name('settings.profile');
+
+

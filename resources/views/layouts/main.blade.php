@@ -6,9 +6,11 @@
     <title>@yield('title')</title>
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/plant-popup.css') }}">
     @stack('styles')
     @stack('scripts')
     <script src="{{ asset('assets/js/forms.js') }}" defer></script>
+    <script src="{{ asset('assets/js/plant-popup.js') }}" defer></script>
 </head>
 <body>
     <div class="wrapper">

@@ -14,7 +14,7 @@ class UpdateAvatarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'avatar_id' => ['required', 'exists:avatars,id'],
+            'avatar_id' => ['required', 'integer', 'exists:avatars,avatar_id'],
         ];
     }
 }

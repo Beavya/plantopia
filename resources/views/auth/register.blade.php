@@ -18,14 +18,14 @@
 
                         <div class="form-field-error">
                             <div class="form-field">
-                                <img class="register-form-icon" src="{{ asset('assets/img/icon/person.svg') }}" alt="person">
+                                <img class="form-icon" src="{{ asset('assets/img/icon/person.svg') }}" alt="person">
                                 <input type="text" name="name" placeholder="Имя">
                             </div>
                         </div>
 
                         <div class="form-field-error">
                             <div class="form-field">
-                                <img class="register-form-icon" src="{{ asset('assets/img/icon/email-green.svg') }}" alt="mail">
+                                <img class="form-icon" src="{{ asset('assets/img/icon/email-green.svg') }}" alt="mail">
                                 <input type="email" name="email" placeholder="Почта">
                             </div>
                         </div>

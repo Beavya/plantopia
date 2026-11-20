@@ -32,7 +32,6 @@ class Plant extends Model
     public function users()
     {
         return $this->belongsToMany(User::class, 'user_plants', 'plant_id', 'user_id')
-            ->withPivot('note')
             ->withTimestamps();
     }
 }
