@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/plant-popup.css') }}">
     @stack('styles')
     @stack('scripts')
-    <script src="{{ asset('assets/js/forms.js') }}" defer></script>
+    <script src="{{ asset('assets/js/home.js') }}" defer></script>
     <script src="{{ asset('assets/js/plant-popup.js') }}" defer></script>
 </head>
 <body>

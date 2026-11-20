@@ -66,34 +66,9 @@
                     </div>
                 </div>
 
-                <div class="catalog-list">
-                    @foreach ($plants as $index => $plant)
-                        <article class="plant-card {{ $index === 0 ? 'big-card' : '' }}" data-id="{{ $plant->plant_id }}">
-                            <img class="plant-card-img" src="{{ asset('assets/img/plants/' . $plant->image) }}" alt="{{ $plant->name }}">
-                            <div class="plant-card-content">
-                                <div class="plant-card-info">
-                                    <h3>{{ $plant->name }}</h3>
-                                    <p>{{ \Illuminate\Support\Str::limit($plant->description, 30) }}</p>
-                                </div>
-                                @auth
-                                    <div class="plant-card-actions">
-                                        <img src="{{ asset('assets/img/icon/book-white.svg') }}" alt="collection">
-                                    </div>
-                                @endauth
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                @include('partials.catalog-list')
 
-                <div class="catalog-pagination">
-                    <div class="catalog-pagination-item-active">1</div>
-                    <div>2</div>
-                    <div>3</div>
-                    <div>4</div>
-                    <div>5</div>
-                    <div><img src="{{ asset('assets/img/icon/pagination-next.svg') }}" alt="next"></div>
-                    <div><img src="{{ asset('assets/img/icon/pagination-end.svg') }}" alt="end"></div>
-                </div>
+                @include('partials.pagination')
             </section>
 
             <section id="about-us">

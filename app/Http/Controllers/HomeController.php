@@ -3,12 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plant;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $plants = Plant::all();
+        $plants = Plant::orderBy('plant_id')->paginate(9);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'html' => view('partials.catalog-list', ['plants' => $plants])->render(),
+                'pagination' => view('partials.pagination', ['plants' => $plants])->render(),
+            ]);
+        }
 
         return view('home', [
             'plants' => $plants,
