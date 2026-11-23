@@ -39,20 +39,21 @@
                 <div class="catalog-header">
                     <div class="catalog-controls">
                         <form class="catalog-search-form">
-                            <input type="text" placeholder="Найти"/>
+                            <input type="text" name="search" placeholder="Найти" value="{{ request('search') }}"/>
                             <button type="submit"><img src="{{ asset('assets/img/icon/search.svg') }}" alt="search"></button>
                         </form>
+
                         <div class="catalog-sort">
-                            <button>
-                                Сортировка: <span>Название</span>
+                            <button type="button" id="sort-toggle">
+                                Сортировка: <span id="current-sort-name">Название</span>
                                 <img src="{{ asset('assets/img/icon/arrow-sort.svg') }}" alt="open" class="sort-arrow">
                             </button>
                             <ul class="sort-dropdown">
-                                <li data-value="name">Название</li>
-                                <li data-value="care">Сложность ухода</li>
-                                <li data-value="light">Светолюбивость</li>
-                                <li data-value="size">Размер</li>
-                                <li data-value="moisture">Влаголюбивость</li>
+                                <li data-sort="name">Название</li>
+                                <li data-sort="care">Сложность ухода</li>
+                                <li data-sort="light">Светолюбивость</li>
+                                <li data-sort="size">Размер</li>
+                                <li data-sort="moisture">Влаголюбивость</li>
                             </ul>
                         </div>
                     </div>

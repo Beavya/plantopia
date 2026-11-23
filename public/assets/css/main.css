@@ -209,11 +209,11 @@ body {
   z-index: 10;
 }
 
-.catalog-sort:hover .sort-dropdown {
+.catalog-sort.active .sort-dropdown {
   display: block;
 }
 
-.catalog-sort:hover .sort-arrow {
+.catalog-sort.active .sort-arrow {
   transform: rotate(180deg);
 }
 
@@ -380,7 +380,7 @@ body {
   transition: all 0.3s ease;
 }
 
-.catalog-pagination div:not(:has(img)):not(:first-child):hover {
+.catalog-pagination div:hover {
   color: var(--purple);
   border: 2px solid var(--purple);
 }

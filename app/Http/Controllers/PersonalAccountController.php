@@ -12,12 +12,9 @@ class PersonalAccountController extends Controller
 {
     public function showSettings()
     {
-        $user = Auth::user();
-        $avatars = Avatar::all();
-
         return view('personal-account.settings', [
-            'user' => $user,
-            'avatars' => $avatars,
+            'user' => Auth::user(),
+            'avatars' => Avatar::all(),
         ]);
     }
 
@@ -28,13 +25,17 @@ class PersonalAccountController extends Controller
         $user->name = $request->name;
         $user->email = $request->email;
 
-        if (!empty($request->password)) {
+        if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
         }
 
         $user->save();
 
-        return $this->redirectToSettings();
+        if ($request->ajax()) {
+            return response()->json(['redirect' => route('settings')]);
+        }
+
+        return redirect()->route('settings');
     }
 
     public function updateAvatar(UpdateAvatarRequest $request)
@@ -43,12 +44,7 @@ class PersonalAccountController extends Controller
         $user->avatar_id = $request->avatar_id;
         $user->save();
 
-        return $this->redirectToSettings();
-    }
-
-    private function redirectToSettings()
-    {
-        if (request()->expectsJson()) {
+        if ($request->ajax()) {
             return response()->json(['redirect' => route('settings')]);
         }
 

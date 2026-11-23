@@ -76,7 +76,6 @@
     .footer-content {
         height: auto;
         padding: 40px 0;
-        background-image: none;
         justify-content: flex-start;
         gap: 30px;
     }

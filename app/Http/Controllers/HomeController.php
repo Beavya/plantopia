@@ -10,21 +10,46 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = \App\Models\Category::all();
-
         $query = Plant::query();
 
-        if ($request->filled('category_id')) {
-            $categoryIds = (array) $request->input('category_id');
+        if ($request->has('search') && $request->search != '') {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
 
-            $query->whereHas('categories', function ($q) use ($categoryIds) {
-                $q->whereIn('categories.category_id', $categoryIds);
+        if ($request->has('category_id')) {
+            $query->whereHas('categories', function ($q) use ($request) {
+                $q->whereIn('categories.category_id', $request->category_id);
             });
         }
 
-        $plants = $query->orderBy('plant_id')->paginate(9)->withQueryString();
+        if ($request->has('sort')) {
+            switch ($request->sort) {
+                case 'care':
+                    $query->orderBy('care_level', 'asc');
+                    break;
+                case 'light':
+                    $query->orderBy('light_level', 'asc');
+                    break;
+                case 'size':
+                    $query->orderBy('size', 'asc');
+                    break;
+                case 'moisture':
+                    $query->orderBy('water_level', 'asc');
+                    break;
+                case 'name':
+                    $query->orderBy('name', 'asc');
+                    break;
+                default:
+                    $query->orderBy('plant_id', 'asc');
+                    break;
+            }
+        } else {
+            $query->orderBy('plant_id', 'asc');
+        }
 
-        if ($request->expectsJson()) {
+        $plants = $query->paginate(9);
+
+        if ($request->ajax()) {
             return response()->json([
                 'html' => view('partials.catalog-list', ['plants' => $plants])->render(),
                 'pagination' => view('partials.pagination', ['plants' => $plants])->render(),
@@ -33,7 +58,7 @@ class HomeController extends Controller
 
         return view('home', [
             'plants' => $plants,
-            'categories' => $categories,
+            'categories' => Category::all(),
         ]);
     }
 

@@ -28,7 +28,11 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return $this->redirectTo('login');
+        if ($request->ajax()) {
+            return response()->json(['redirect' => route('login')]);
+        }
+
+        return redirect()->route('login');
     }
 
     public function showLogin()
@@ -41,18 +45,19 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
-            return $this->redirectTo('home');
+            if ($request->ajax()) {
+                return response()->json(['redirect' => route('home')]);
+            }
+            return redirect()->route('home');
         }
 
-        if ($request->expectsJson()) {
-            return response()->json([
-                'errors' => ['email' => ['Неверный email или пароль']],
-            ], 422);
+        $error = ['email' => 'Неверный email или пароль'];
+
+        if ($request->ajax()) {
+            return response()->json(['errors' => $error], 422);
         }
 
-        return back()->withErrors([
-            'email' => 'Неверный email или пароль',
-        ]);
+        return back()->withErrors($error);
     }
 
     public function logout(Request $request)
@@ -72,7 +77,7 @@ class AuthController extends Controller
 
     public function sendNewPassword(ForgotPasswordRequest $request)
     {
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email', $request->email)->firstOrFail();
 
         $newPassword = Str::random(10);
 
@@ -81,15 +86,10 @@ class AuthController extends Controller
 
         Mail::to($user->email)->send(new NewPasswordMail($newPassword));
 
-        return $this->redirectTo('login');
-    }
-
-    private function redirectTo($route)
-    {
-        if (request()->expectsJson()) {
-            return response()->json(['redirect' => route($route)]);
+        if ($request->ajax()) {
+            return response()->json(['redirect' => route('login')]);
         }
 
-        return redirect()->route($route);
+        return redirect()->route('login');
     }
 }
