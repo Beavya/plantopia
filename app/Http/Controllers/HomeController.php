@@ -49,9 +49,11 @@ class HomeController extends Controller
 
         $plants = $query->paginate(9);
 
+        $hasBigCard = !$request->has('search') && !$request->has('category_id') && $plants->currentPage() === 1;
+
         if ($request->ajax()) {
             return response()->json([
-                'html' => view('partials.catalog-list', ['plants' => $plants])->render(),
+                'html' => view('partials.catalog-list', ['plants' => $plants, 'hasBigCard' => $hasBigCard])->render(),
                 'pagination' => view('partials.pagination', ['plants' => $plants])->render(),
             ]);
         }
@@ -59,16 +61,13 @@ class HomeController extends Controller
         return view('home', [
             'plants' => $plants,
             'categories' => Category::all(),
+            'hasBigCard' => $hasBigCard,
         ]);
     }
 
     public function showPlant($plant_id)
     {
         $plant = Plant::find($plant_id);
-
-        if ($plant === null) {
-            return response()->json(['error' => 'Not found'], 404);
-        }
 
         return response()->json([
             'name' => $plant->name,

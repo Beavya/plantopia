@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
     const catalogSection = document.querySelector('#catalog');
     const resultsContainer = document.querySelector('.catalog-results');

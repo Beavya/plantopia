@@ -1,0 +1,45 @@
+@import url(fonts.css);
+@import url(root.css);
+
+.not-found-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.not-found-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.not-found-content h1 {
+  font-size: 12.5rem;
+  font-weight: var(--font-semibold);
+  color: var(--white);
+}
+
+.not-found-content h2 {
+  font-size: 3rem;
+  font-weight: var(--font-semibold);
+  color: var(--white);
+}
+
+.not-found-content p {
+  font-size: 2rem;
+  color: var(--white);
+}
+
+@media (max-width: 650px) {
+  html {
+    font-size: 10px;
+  }
+
+  .not-found-main {
+    width: 340px;
+  }
+}

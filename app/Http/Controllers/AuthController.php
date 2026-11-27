@@ -25,7 +25,7 @@ class AuthController extends Controller
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'password' => $request->password,
         ]);
 
         if ($request->ajax()) {
@@ -45,13 +45,19 @@ class AuthController extends Controller
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
             if ($request->ajax()) {
                 return response()->json(['redirect' => route('home')]);
             }
+
             return redirect()->route('home');
         }
 
-        $error = ['email' => 'Неверный email или пароль'];
+        $error = [
+            'email' => ['Неверный email или пароль'],
+            'password' => ['Неверный email или пароль'],
+        ];
 
         if ($request->ajax()) {
             return response()->json(['errors' => $error], 422);
@@ -81,7 +87,7 @@ class AuthController extends Controller
 
         $newPassword = Str::random(10);
 
-        $user->password = Hash::make($newPassword);
+        $user->password = $newPassword;
         $user->save();
 
         Mail::to($user->email)->send(new NewPasswordMail($newPassword));

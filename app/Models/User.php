@@ -15,6 +15,10 @@ class User extends Authenticatable
         'avatar_id',
     ];
 
+    protected $casts = [
+        'password' => 'hashed',
+    ];
+
     public function avatar()
     {
         return $this->belongsTo(Avatar::class, 'avatar_id', 'avatar_id');

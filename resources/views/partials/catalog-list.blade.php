@@ -3,7 +3,11 @@
 @else
     <div class="catalog-list">
         @foreach ($plants as $index => $plant)
-            <article class="plant-card {{ !request()->filled('category_id') && !request()->filled('search') && $plants->currentPage() === 1 && $index === 0 ? 'big-card' : '' }}" data-id="{{ $plant->plant_id }}">
+            @php
+                $isBig = $hasBigCard && $index === 0;
+            @endphp
+
+            <article class="plant-card {{ $isBig ? 'big-card' : '' }}" data-id="{{ $plant->plant_id }}">
                 <img class="plant-card-img" src="{{ asset('assets/img/plants/' . $plant->image) }}" alt="{{ $plant->name }}">
                 <div class="plant-card-content">
                     <div class="plant-card-info">

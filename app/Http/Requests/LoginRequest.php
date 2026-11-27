@@ -18,4 +18,22 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'max:255'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Введите почту',
+            'email.max' => 'Почта не должна превышать 255 символов',
+            'password.required' => 'Введите пароль',
+            'password.max' => 'Пароль не должен превышать 255 символов',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'email' => 'почта',
+            'password' => 'пароль',
+        ];
+    }
 }

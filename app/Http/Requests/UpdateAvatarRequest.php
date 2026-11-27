@@ -17,4 +17,20 @@ class UpdateAvatarRequest extends FormRequest
             'avatar_id' => ['required', 'integer', 'exists:avatars,avatar_id'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'avatar_id.required' => 'Выберите аватар',
+            'avatar_id.integer' => 'Идентификатор аватара должен быть числом',
+            'avatar_id.exists' => 'Выбранный аватар не существует',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'avatar_id' => 'аватар',
+        ];
+    }
 }

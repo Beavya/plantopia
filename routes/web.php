@@ -6,42 +6,25 @@ use App\Http\Controllers\PersonalAccountController;
 use App\Http\Controllers\HomeController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
 Route::get('/plant/{plant_id}', [HomeController::class, 'showPlant'])->name('plant.show');
 
-Route::get('/register', [AuthController::class, 'showRegister'])
-    ->middleware('guest')
-    ->name('register');
-Route::post('/register', [AuthController::class, 'register'])
-    ->middleware('guest');
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
 
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->middleware('guest')
-    ->name('login');
-Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('guest');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendNewPassword'])->name('password.email');
+});
+
+Route::middleware('auth')->prefix('settings')->group(function () {
+    Route::get('/', [PersonalAccountController::class, 'showSettings'])->name('settings');
+    Route::post('/avatar', [PersonalAccountController::class, 'updateAvatar'])->name('settings.avatar');
+    Route::post('/profile', [PersonalAccountController::class, 'updateProfile'])->name('settings.profile');
+});
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
-
-Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])
-    ->middleware('guest')
-    ->name('password.request');
-Route::post('/forgot-password', [AuthController::class, 'sendNewPassword'])
-    ->middleware('guest')
-    ->name('password.email');
-
-Route::get('/settings', [PersonalAccountController::class, 'showSettings'])
-    ->middleware('auth')
-    ->name('settings');
-
-Route::post('/settings/avatar', [PersonalAccountController::class, 'updateAvatar'])
-    ->middleware('auth')
-    ->name('settings.avatar');
-
-Route::post('/settings/profile', [PersonalAccountController::class, 'updateProfile'])
-    ->middleware('auth')
-    ->name('settings.profile');
-
-

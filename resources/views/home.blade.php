@@ -1,3 +1,4 @@
+
 @extends('layouts.main')
 
 @section('title', 'Главная')
@@ -45,15 +46,29 @@
 
                         <div class="catalog-sort">
                             <button type="button" id="sort-toggle">
-                                Сортировка: <span id="current-sort-name">Название</span>
+                                Сортировка:
+                                <span id="current-sort-name">
+                                    @if (request('sort') == 'care')
+                                        Сложность ухода
+                                    @elseif (request('sort') == 'light')
+                                        Светолюбивость
+                                    @elseif (request('sort') == 'size')
+                                        Размер
+                                    @elseif (request('sort') == 'moisture')
+                                        Влаголюбивость
+                                    @else
+                                        Название
+                                    @endif
+                                </span>
                                 <img src="{{ asset('assets/img/icon/arrow-sort.svg') }}" alt="open" class="sort-arrow">
                             </button>
+
                             <ul class="sort-dropdown">
-                                <li data-sort="name">Название</li>
-                                <li data-sort="care">Сложность ухода</li>
-                                <li data-sort="light">Светолюбивость</li>
-                                <li data-sort="size">Размер</li>
-                                <li data-sort="moisture">Влаголюбивость</li>
+                                <li data-sort="name" class="{{ request('sort', 'name') == 'name' ? 'active' : '' }}">Название</li>
+                                <li data-sort="care" class="{{ request('sort') == 'care' ? 'active' : '' }}">Сложность ухода</li>
+                                <li data-sort="light" class="{{ request('sort') == 'light' ? 'active' : '' }}">Светолюбивость</li>
+                                <li data-sort="size" class="{{ request('sort') == 'size' ? 'active' : '' }}">Размер</li>
+                                <li data-sort="moisture" class="{{ request('sort') == 'moisture' ? 'active' : '' }}">Влаголюбивость</li>
                             </ul>
                         </div>
                     </div>
