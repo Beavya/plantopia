@@ -9,6 +9,7 @@
 
             <form class="form" method="POST" action="{{ route('password.email') }}">
                 @csrf
+
                 <div class="form-content">
                     <div class="form-field-error">
                         <div class="form-field">
@@ -17,7 +18,7 @@
                         </div>
                     </div>
 
-                    <p>Новый пароль придет на почту, после отправки вас перенаправит на авторизацию</p>
+                    <p>Новый пароль придёт на почту. После отправки вас перенаправит на страницу авторизации.</p>
                 </div>
 
                 <button type="submit" class="submit">Отправить письмо</button>

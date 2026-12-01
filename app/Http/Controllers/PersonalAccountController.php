@@ -6,7 +6,6 @@ use App\Http\Requests\UpdateAvatarRequest;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Models\Avatar;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class PersonalAccountController extends Controller
 {
@@ -15,6 +14,23 @@ class PersonalAccountController extends Controller
         return view('personal-account.settings', [
             'user' => Auth::user(),
             'avatars' => Avatar::all(),
+        ]);
+    }
+
+    public function showCollection()
+    {
+        $user = Auth::user();
+        $plants = $user->plants()->paginate(6);
+
+        if ($plants->isEmpty() && $plants->currentPage() > 1) {
+            return redirect()->route('collection', [
+                'page' => $plants->lastPage(),
+            ]);
+        }
+
+        return view('personal-account.collection', [
+            'user' => $user,
+            'plants' => $plants,
         ]);
     }
 

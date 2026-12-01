@@ -68,16 +68,21 @@
         <section class="edit-avatar">
             <form method="POST" action="{{ route('settings.avatar') }}">
                 @csrf
+
                 <div class="avatars">
                     @foreach ($avatars as $avatar)
-                        <img src="{{ asset('assets/img/avatars/' . $avatar->file) }}"
-                             alt="avatar"
-                             class="avatar-option"
-                             data-file="{{ $avatar->file }}"
-                             data-id="{{ $avatar->avatar_id }}">
+                        <img
+                            src="{{ asset('assets/img/avatars/' . $avatar->file) }}"
+                            alt="avatar"
+                            class="avatar-option"
+                            data-file="{{ $avatar->file }}"
+                            data-id="{{ $avatar->avatar_id }}"
+                        >
                     @endforeach
                 </div>
+
                 <input type="hidden" name="avatar_id" id="avatar-id" value="{{ $user->avatar_id }}">
+
                 <div class="avatar-btn">
                     <button type="submit">Изменить аватар</button>
                 </div>

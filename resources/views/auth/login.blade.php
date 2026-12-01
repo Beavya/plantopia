@@ -9,9 +9,9 @@
 
             <form class="form" method="POST" action="{{ route('login') }}">
                 @csrf
+
                 <div class="form-content">
                     <div class="form-fields">
-
                         <div class="form-field-error">
                             <div class="form-field">
                                 <img class="form-icon" src="{{ asset('assets/img/icon/email-green.svg') }}" alt="mail">
@@ -27,7 +27,6 @@
                                 </button>
                             </div>
                         </div>
-
                     </div>
 
                     <div class="login-links">

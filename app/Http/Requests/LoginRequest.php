@@ -14,7 +14,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'max:255'],
         ];
     }
@@ -23,6 +23,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email.required' => 'Введите почту',
+            'email.email' => 'Введите корректный адрес почты',
             'email.max' => 'Почта не должна превышать 255 символов',
             'password.required' => 'Введите пароль',
             'password.max' => 'Пароль не должен превышать 255 символов',

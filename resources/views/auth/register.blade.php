@@ -13,9 +13,9 @@
 
             <form class="form register" method="POST" action="{{ route('register') }}">
                 @csrf
+
                 <div class="form-content">
                     <div class="form-fields">
-
                         <div class="form-field-error">
                             <div class="form-field">
                                 <img class="form-icon" src="{{ asset('assets/img/icon/person.svg') }}" alt="person">
@@ -47,7 +47,6 @@
                                 </button>
                             </div>
                         </div>
-
                     </div>
 
                     <a href="{{ route('login') }}">Уже есть аккаунт?</a>

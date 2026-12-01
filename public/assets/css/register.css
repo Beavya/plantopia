@@ -1,7 +1,5 @@
 .main.register {
-  background: url('../img/background/form-reg.png');
-  background-position: center;
-  background-repeat: no-repeat;
+  background: url('../img/background/form-reg.png') center no-repeat;
 }
 
 .content.register {
@@ -18,11 +16,11 @@
     background: none;
   }
 
-  .content.register{
+  .content.register {
     max-width: 90%;
   }
 
-  .form.register{
+  .form.register {
     gap: 30px;
   }
 }

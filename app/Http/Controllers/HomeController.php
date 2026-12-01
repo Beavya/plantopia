@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Plant;
 use App\Models\Category;
+use App\Models\Plant;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -12,11 +12,11 @@ class HomeController extends Controller
     {
         $query = Plant::query();
 
-        if ($request->has('search') && $request->search != '') {
+        if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        if ($request->has('category_id')) {
+        if ($request->filled('category_id')) {
             $query->whereHas('categories', function ($q) use ($request) {
                 $q->whereIn('categories.category_id', $request->category_id);
             });
@@ -49,12 +49,19 @@ class HomeController extends Controller
 
         $plants = $query->paginate(9);
 
-        $hasBigCard = !$request->has('search') && !$request->has('category_id') && $plants->currentPage() === 1;
+        $hasBigCard = !$request->filled('search')
+            && !$request->filled('category_id')
+            && $plants->currentPage() === 1;
 
         if ($request->ajax()) {
             return response()->json([
-                'html' => view('partials.catalog-list', ['plants' => $plants, 'hasBigCard' => $hasBigCard])->render(),
-                'pagination' => view('partials.pagination', ['plants' => $plants])->render(),
+                'html' => view('partials.catalog-list', [
+                    'plants' => $plants,
+                    'hasBigCard' => $hasBigCard,
+                ])->render(),
+                'pagination' => view('partials.pagination', [
+                    'plants' => $plants,
+                ])->render(),
             ]);
         }
 
@@ -67,7 +74,15 @@ class HomeController extends Controller
 
     public function showPlant($plant_id)
     {
-        $plant = Plant::find($plant_id);
+        $plant = Plant::findOrFail($plant_id);
+
+        $isInCollection = false;
+
+        if (auth()->check()) {
+            $isInCollection = auth()->user()->plants()
+                ->where('plants.plant_id', $plant_id)
+                ->exists();
+        }
 
         return response()->json([
             'name' => $plant->name,
@@ -80,6 +95,39 @@ class HomeController extends Controller
             'care_fertilizer' => $plant->care_fertilizer,
             'pet_safe' => $plant->pet_safe,
             'child_safe' => $plant->child_safe,
+            'is_in_collection' => $isInCollection,
+        ]);
+    }
+
+    public function addToCollection($plant_id)
+    {
+        $plant = Plant::findOrFail($plant_id);
+
+        $user = auth()->user();
+
+        $isInCollection = $user->plants()
+            ->where('plants.plant_id', $plant_id)
+            ->exists();
+
+        if (!$isInCollection) {
+            $user->plants()->attach($plant->plant_id);
+        }
+
+        return response()->json([
+            'success' => true,
+            'is_in_collection' => true,
+        ]);
+    }
+
+    public function removeFromCollection($plant_id)
+    {
+        $plant = Plant::findOrFail($plant_id);
+
+        auth()->user()->plants()->detach($plant->plant_id);
+
+        return response()->json([
+            'success' => true,
+            'is_in_collection' => false,
         ]);
     }
 }

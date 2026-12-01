@@ -17,7 +17,7 @@
 }
 
 .plant-popup.active {
-    display: flex;
+  display: flex;
 }
 
 .plant-popup-content-no-note {
@@ -103,7 +103,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
 }
 
 .plant-popup-care-item p {
@@ -150,6 +149,6 @@
 
   .plant-popup-care-no-note {
     row-gap: 15px;
-    column-gap: 0px;
+    column-gap: 0;
   }
 }

@@ -20,7 +20,7 @@ class AvatarSeeder extends Seeder
         ];
 
         foreach ($avatars as $file) {
-            Avatar::create([
+            Avatar::firstOrCreate([
                 'file' => $file,
             ]);
         }

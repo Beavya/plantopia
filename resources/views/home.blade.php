@@ -1,4 +1,3 @@
-
 @extends('layouts.main')
 
 @section('title', 'Главная')
@@ -7,10 +6,14 @@
     <div class="container-main-banner-header">
         <header id="header">
             <img class="header-burger" src="{{ asset('assets/img/icon/burger-menu-white.svg') }}" alt="menu">
+
             <div class="header-logo">
                 <img src="{{ asset('assets/img/icon/logo-white.svg') }}" alt="plantopia">
             </div>
+
             <nav class="header-nav">
+                <img class="header-burger-close" src="{{ asset('assets/img/icon/burger-menu-purple.svg') }}" alt="close">
+
                 <a href="#catalog">Растения</a>
                 <a href="#about-us">О нас</a>
                 <a href="#footer">Контакты</a>
@@ -20,9 +23,11 @@
         <section class="main-banner">
             <h2>Магия растений открыта для каждого.</h2>
             <h1><span>Plantopia</span> — твой портал в этот мир.</h1>
+
             <div class="main-banner-text">
                 <p>Начни собирать растения, которые тебе по душе. Учись ухаживать за ними и находи необычные сорта. Каждый из них добавит жизни твоему пространству.</p>
             </div>
+
             <div class="main-banner-actions">
                 @auth
                     <a href="{{ route('settings') }}">Профиль</a>
@@ -40,8 +45,10 @@
                 <div class="catalog-header">
                     <div class="catalog-controls">
                         <form class="catalog-search-form">
-                            <input type="text" name="search" placeholder="Найти" value="{{ request('search') }}"/>
-                            <button type="submit"><img src="{{ asset('assets/img/icon/search.svg') }}" alt="search"></button>
+                            <input type="text" name="search" placeholder="Найти" value="{{ request('search') }}">
+                            <button type="submit">
+                                <img src="{{ asset('assets/img/icon/search.svg') }}" alt="search">
+                            </button>
                         </form>
 
                         <div class="catalog-sort">
@@ -78,7 +85,9 @@
                             $activeCategories = (array) request('category_id', []);
                         @endphp
 
-                        <button class="{{ empty($activeCategories) ? 'catalog-filter-item-active' : '' }}" data-category="all">Все растения</button>
+                        <button class="{{ empty($activeCategories) ? 'catalog-filter-item-active' : '' }}" data-category="all">
+                            Все растения
+                        </button>
 
                         @foreach ($categories as $category)
                             <button
@@ -106,6 +115,7 @@
                     <div class="about-us-image">
                         <img src="{{ asset('assets/img/book.png') }}" alt="book">
                     </div>
+
                     <div class="about-us-text">
                         <h2>Создай свой зелёный уголок</h2>
                         <p>Plantopia — это твой персональный гид в мире растений. Нажимай на картинку, чтобы открыть страницу из умной книги с советами по уходу. Здесь ты найдёшь правила полива, особенности освещения и интересные факты о каждом растении. Сохраняй понравившиеся экземпляры в свою коллекцию и создавай уникальную энциклопедию зелёных друзей.</p>

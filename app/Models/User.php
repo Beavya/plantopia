@@ -15,6 +15,10 @@ class User extends Authenticatable
         'avatar_id',
     ];
 
+    protected $hidden = [
+        'password',
+    ];
+
     protected $casts = [
         'password' => 'hashed',
     ];

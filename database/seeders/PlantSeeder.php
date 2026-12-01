@@ -209,7 +209,10 @@ class PlantSeeder extends Seeder
             $categories = $plantData['categories'];
             unset($plantData['categories']);
 
-            $plant = Plant::create($plantData);
+            $plant = Plant::updateOrCreate(
+                ['name' => $plantData['name']],
+                $plantData
+            );
 
             $categoryIds = Category::whereIn('name', $categories)->pluck('category_id');
             $plant->categories()->sync($categoryIds);

@@ -10,8 +10,12 @@ return new class extends Migration
     {
         Schema::create('user_plants', function (Blueprint $table) {
             $table->id('user_plant_id');
-            $table->foreignId('user_id')->constrained('users', 'user_id')->onDelete('cascade');
-            $table->foreignId('plant_id')->constrained('plants', 'plant_id')->onDelete('cascade');
+            $table->foreignId('user_id')
+                ->constrained('users', 'user_id')
+                ->cascadeOnDelete();
+            $table->foreignId('plant_id')
+                ->constrained('plants', 'plant_id')
+                ->cascadeOnDelete();
             $table->timestamps();
             $table->unique(['user_id', 'plant_id']);
         });
