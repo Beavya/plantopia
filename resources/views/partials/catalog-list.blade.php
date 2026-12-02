@@ -19,7 +19,7 @@
                 <div class="plant-card-content">
                     <div class="plant-card-info">
                         <h3>{{ $plant->name }}</h3>
-                        <p>{{ \Illuminate\Support\Str::limit($plant->description, 30) }}</p>
+                        <p>{{ $plant->short_description }}</p>
                     </div>
                 </div>
             </article>

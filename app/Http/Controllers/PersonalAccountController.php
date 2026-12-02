@@ -4,23 +4,35 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateAvatarRequest;
 use App\Http\Requests\UpdateProfileRequest;
-use App\Models\Avatar;
+use App\Services\CollectionService;
+use App\Services\ProfileService;
 use Illuminate\Support\Facades\Auth;
 
 class PersonalAccountController extends Controller
 {
+    protected ProfileService $profileService;
+    protected CollectionService $collectionService;
+
+    public function __construct(
+        ProfileService $profileService,
+        CollectionService $collectionService
+    ) {
+        $this->profileService = $profileService;
+        $this->collectionService = $collectionService;
+    }
+
     public function showSettings()
     {
         return view('personal-account.settings', [
             'user' => Auth::user(),
-            'avatars' => Avatar::all(),
+            'avatars' => $this->profileService->getAllAvatars(),
         ]);
     }
 
     public function showCollection()
     {
         $user = Auth::user();
-        $plants = $user->plants()->paginate(6);
+        $plants = $this->collectionService->getUserCollection($user);
 
         if ($plants->isEmpty() && $plants->currentPage() > 1) {
             return redirect()->route('collection', [
@@ -36,16 +48,7 @@ class PersonalAccountController extends Controller
 
     public function updateProfile(UpdateProfileRequest $request)
     {
-        $user = Auth::user();
-
-        $user->name = $request->name;
-        $user->email = $request->email;
-
-        if ($request->filled('password')) {
-            $user->password = $request->password;
-        }
-
-        $user->save();
+        $this->profileService->updateProfile(Auth::user(), $request->validated());
 
         if ($request->ajax()) {
             return response()->json(['redirect' => route('settings')]);
@@ -56,9 +59,7 @@ class PersonalAccountController extends Controller
 
     public function updateAvatar(UpdateAvatarRequest $request)
     {
-        $user = Auth::user();
-        $user->avatar_id = $request->avatar_id;
-        $user->save();
+        $this->profileService->updateAvatar(Auth::user(), $request->avatar_id);
 
         if ($request->ajax()) {
             return response()->json(['redirect' => route('settings')]);

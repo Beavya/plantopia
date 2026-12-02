@@ -5,15 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ForgotPasswordRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
-use App\Mail\NewPasswordMail;
-use App\Models\User;
+use App\Services\AuthService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
+    protected AuthService $authService;
+
+    public function __construct(AuthService $authService)
+    {
+        $this->authService = $authService;
+    }
+
     public function showRegister()
     {
         return view('auth.register');
@@ -21,14 +25,12 @@ class AuthController extends Controller
 
     public function register(RegisterRequest $request)
     {
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => $request->password,
-        ]);
+        $this->authService->register($request->validated());
 
         if ($request->ajax()) {
-            return response()->json(['redirect' => route('login')]);
+            return response()->json([
+                'redirect' => route('login'),
+            ]);
         }
 
         return redirect()->route('login');
@@ -41,33 +43,34 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        $credentials = $request->only('email', 'password');
-
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-
+        try {
+            $this->authService->login(
+                $request->only('email', 'password')
+            );
+        } catch (ValidationException $e) {
             if ($request->ajax()) {
-                return response()->json(['redirect' => route('home')]);
+                return response()->json([
+                    'errors' => $e->errors(),
+                ], 422);
             }
 
-            return redirect()->route('home');
+            throw $e;
         }
 
-        $error = [
-            'email' => ['Неверный email или пароль'],
-            'password' => ['Неверный email или пароль'],
-        ];
+        $request->session()->regenerate();
 
         if ($request->ajax()) {
-            return response()->json(['errors' => $error], 422);
+            return response()->json([
+                'redirect' => route('home'),
+            ]);
         }
 
-        return back()->withErrors($error);
+        return redirect()->route('home');
     }
 
     public function logout(Request $request)
     {
-        Auth::logout();
+        $this->authService->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -82,17 +85,12 @@ class AuthController extends Controller
 
     public function sendNewPassword(ForgotPasswordRequest $request)
     {
-        $user = User::where('email', $request->email)->firstOrFail();
-
-        $newPassword = Str::random(10);
-
-        $user->password = $newPassword;
-        $user->save();
-
-        Mail::to($user->email)->send(new NewPasswordMail($newPassword));
+        $this->authService->sendNewPassword($request->email);
 
         if ($request->ajax()) {
-            return response()->json(['redirect' => route('login')]);
+            return response()->json([
+                'redirect' => route('login'),
+            ]);
         }
 
         return redirect()->route('login');

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Plant extends Model
 {
@@ -23,6 +24,11 @@ class Plant extends Model
         'size',
         'water_level',
     ];
+
+    public function getShortDescriptionAttribute()
+    {
+        return Str::limit($this->description, 30);
+    }
 
     public function categories()
     {
